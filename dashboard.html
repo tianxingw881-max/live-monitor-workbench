@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直播监控工作台</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="identity"><div class="logo"><span></span><span></span><span></span></div><div><strong>直播监控工作台</strong><small>LIVE MONITOR · LOCAL</small></div></div>
+    <div class="workspace"><span class="workspace-icon">工</span><div><strong>我的工作空间</strong><small>视频与数据保存在本机</small></div><span class="chevron">⌄</span></div>
+    <div class="nav-label">工作台</div>
+    <nav aria-label="主导航">
+      <button class="nav active" data-page="overview"><span>▦</span>监控总览<em id="navAccountCount">0</em></button>
+      <button class="nav" data-page="accounts"><span>♙</span>监控账号</button>
+      <button class="nav" data-page="library"><span>▣</span>录制素材</button>
+      <button class="nav" data-page="timeline"><span>☷</span>评论时间轴</button>
+      <button class="nav" data-page="analytics"><span>▥</span>数据分析</button>
+    </nav>
+    <div class="nav-label management">管理</div><nav aria-label="管理">
+      <button class="nav" data-page="logs"><span>≡</span>运行日志</button>
+      <button class="nav" data-page="settings"><span>⚙</span>采集设置</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="storage-title"><span>保存位置</span><span id="folderSide">未选择</span></div><div class="storage-track"><i id="storageTrack"></i></div><small>录像和时间轴保存在你选择的文件夹</small><button id="folderSideButton">选择文件夹 ↗</button></div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar"><div class="breadcrumb">工作台 <span>/</span> <strong id="breadcrumb">监控总览</strong></div><div class="top-status"><span class="service-dot"></span> 本机工作台已就绪 <b></b><time id="clock"></time><button id="helpButton" title="查看使用说明">?</button></div></header>
+    <main class="content">
+      <div id="notice" role="status" class="notice" hidden></div>
+      <section class="page active" id="page-overview">
+        <div class="page-heading"><div><p class="eyebrow">CAPTURE EVERY MOMENT</p><h1>监控总览<span class="title-dot">.</span></h1><p>从开播到下播，录像、数据与评论沿同一条时间线保存。</p></div><div class="heading-actions"><button class="btn secondary" id="refreshButton">↻ 刷新状态</button><button class="btn primary" data-action="add">＋ 添加监控</button></div></div>
+        <div class="stats">
+          <div class="stat"><span class="stat-icon sage">♙</span><span>监控账号</span><strong id="statAccounts">0<small>个</small></strong><p id="statAccountsDetail">尚未添加账号</p></div>
+          <div class="stat"><span class="stat-icon coral">●</span><span>画面播放中</span><strong id="statLive">0<small>个</small></strong><p>根据直播页可见画面判断</p></div>
+          <div class="stat"><span class="stat-icon lavender">▣</span><span>正在录制</span><strong id="statRecording">0<small>路</small></strong><p id="statRecordingDetail">等待开始录制</p></div>
+          <div class="stat"><span class="stat-icon blue">▤</span><span>已采集素材</span><strong id="statSessions">0<small>场</small></strong><p id="statSessionsDetail">结束录制后自动归档</p></div>
+        </div>
+        <div class="signal"><div class="signal-mark">✦</div><div><strong>高光雷达</strong><p>看到值得保留的弹幕，点“标记高光”。交给 AI 的时间轴会附上这条线索。</p></div><button class="btn signal-button" data-page="timeline">查看时间轴 ↗</button></div>
+        <div class="section-heading"><div><h2>直播监控 <small id="monitorCount">0</small></h2><p>打开直播间后，工作台会读取页面可见的数据；录像由你手动开始。</p></div><span id="lastRefresh">尚未刷新</span></div>
+        <div class="filterbar"><div class="segmented" id="platformFilter"><button class="selected" data-filter="all">全部平台</button><button data-filter="douyin">抖音</button><button data-filter="kuaishou">快手</button></div><div class="filter-right"><input id="searchAccount" type="search" placeholder="搜索账号名称、直播间地址"><select id="statusFilter" aria-label="按状态筛选"><option value="all">全部状态</option><option value="recording">正在录制</option><option value="playing">画面播放中</option><option value="waiting">等待连接</option></select></div></div>
+        <div id="monitorGrid" class="monitor-grid"></div>
+      </section>
+      <section class="page" id="page-accounts"><div class="page-heading"><div><p class="eyebrow">ACCOUNT DESK</p><h1>监控账号<span class="title-dot">.</span></h1><p>管理抖音和快手直播间，一个平台可以添加多个账号。</p></div><button class="btn primary" data-action="add">＋ 添加监控</button></div><div id="accountList" class="table-card"></div></section>
+      <section class="page" id="page-library"><div class="page-heading"><div><p class="eyebrow">LOCAL ARCHIVE</p><h1>录制素材<span class="title-dot">.</span></h1><p>每场录像与弹幕、人数、点赞、观看数据一起保存。</p></div><button class="btn secondary" id="libraryFolder">选择保存文件夹</button></div><div id="sessionList" class="library-list"></div></section>
+      <section class="page" id="page-timeline"><div class="page-heading"><div><p class="eyebrow">LIVE COMMENTS</p><h1>评论时间轴<span class="title-dot">.</span></h1><p>给弹幕加录像时间，标记值得回看的瞬间。</p></div><div class="heading-actions"><span class="count-pill" id="timelineCount">0 条记录</span><button class="btn secondary" id="exportHighlights">导出高光清单</button></div></div><div class="timeline-tools"><select id="timelineAccount"><option value="all">全部账号</option></select><input id="searchComment" type="search" placeholder="搜索弹幕内容"><label class="check"><input id="onlyHighlights" type="checkbox"> 只看高光</label></div><div id="timelineList" class="timeline-list"></div></section>
+      <section class="page" id="page-analytics"><div class="page-heading"><div><p class="eyebrow">INSIGHT BOARD</p><h1>数据分析<span class="title-dot">.</span></h1><p>从本机已录制场次汇总时长、弹幕与观众数据。</p></div></div><div id="analyticsContent"></div></section>
+      <section class="page" id="page-logs"><div class="page-heading"><div><p class="eyebrow">ACTIVITY</p><h1>运行日志<span class="title-dot">.</span></h1><p>查看打开直播间、开始录制和文件保存的记录。</p></div><button class="btn secondary" id="clearLogs">清空日志</button></div><div id="logList" class="log-list"></div></section>
+      <section class="page" id="page-settings"><div class="page-heading"><div><p class="eyebrow">COLLECTION</p><h1>采集设置<span class="title-dot">.</span></h1><p>直播平台页面更新时，可调整读取弹幕和数字的位置。</p></div></div><div class="settings-card"><h2>录像保存文件夹</h2><p id="folderSettings">尚未选择文件夹</p><button class="btn primary" id="settingsFolder">选择文件夹</button></div><div class="settings-card"><h2>页面采集规则</h2><p>留空时尝试识别直播页可见的常见标签。自定义规则使用 CSS 选择器。</p><div id="rulesEditor" class="rules-grid"></div></div><div class="settings-card help"><h2>录制说明</h2><p>点“开始录制”后，在浏览器的分享窗口中选择对应直播标签页；需要声音时勾选“分享标签页音频”。请保持工作台开启，直到提示保存完成。</p></div></section>
+    </main>
+  </div>
+</div>
+<dialog id="accountDialog"><form id="accountForm"><div class="dialog-head"><div><p class="eyebrow">MONITOR SETUP</p><h2 id="dialogTitle">添加监控账号</h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="关闭">×</button></div><input type="hidden" name="id"><label>平台<select name="platform" required><option value="douyin">抖音</option><option value="kuaishou">快手</option></select></label><label>账号名称<input name="name" required maxlength="32" placeholder="例如：主直播间"></label><label>直播间地址<input name="url" type="url" required placeholder="https://live.douyin.com/…" autocomplete="off"></label><p class="form-hint">请填写真实直播间地址。监控读取浏览器页面实际显示的内容。</p><div class="dialog-actions"><button type="button" class="btn secondary" id="cancelDialog">取消</button><button type="submit" class="btn primary">保存监控</button></div></form></dialog>
+<dialog id="videoDialog" class="video-dialog"><div class="video-head"><strong id="videoTitle">录像预览</strong><button class="icon-button" id="closeVideo" aria-label="关闭">×</button></div><video id="videoPlayer" controls></video></dialog>
+<script src="dashboard.js"></script></body></html>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "直播录制台",
+  "version": "1.0.0",
+  "description": "同时录制快手和抖音直播，并保存弹幕、人数、点赞与累计观看时间轴。",
+  "permissions": ["tabs", "storage"],
+  "action": { "default_title": "打开直播录制台", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.douyin.com/*", "https://*.kuaishou.com/*", "https://*.live.kuaishou.com/*"],
+      "js": ["collector.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
