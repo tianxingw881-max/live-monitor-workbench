@@ -6,7 +6,7 @@
 
 ## 下载与打开
 
-在 [Releases](https://github.com/tianxingw881-max/live-monitor-workbench/releases) 下载 `直播录制台-mac-arm64.zip`，解压后双击 `直播录制台.app`。适用于 Apple 芯片 Mac。首次打开若 macOS 提示来源未验证，请在 Finder 中右键应用并选择「打开」。
+在 [Releases](https://github.com/tianxingw881-max/live-monitor-workbench/releases) 下载 `live-monitor-workbench-mac-arm64.zip`，解压后双击 `直播录制台.app`。适用于 Apple 芯片 Mac。首次打开若 macOS 提示来源未验证，请在 Finder 中右键应用并选择「打开」。
 
 首次使用需要在应用打开的专用浏览器里登录抖音或快手。录制前在工作台选好保存文件夹，填写真实直播间地址。每路录制开始时，需要在浏览器分享窗口选择对应的直播间标签页，并按需勾选标签页音频。完整步骤见 [使用说明](使用说明.md)。
 
